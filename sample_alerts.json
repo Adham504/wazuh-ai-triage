@@ -1,0 +1,64 @@
+[
+  {
+    "id": "1734890001.1001",
+    "timestamp": "2026-12-22T20:15:00.000+0000",
+    "rule": {
+      "id": "5763",
+      "level": 10,
+      "description": "sshd: brute force trying to get access to the system.",
+      "groups": ["syslog", "sshd", "authentication_failures"],
+      "mitre": {
+        "id": ["T1110"]
+      }
+    },
+    "agent": {
+      "id": "001",
+      "name": "ubuntu-lab-01",
+      "ip": "192.168.56.10"
+    },
+    "manager": {
+      "name": "wazuh-server"
+    },
+    "decoder": {
+      "name": "sshd"
+    },
+    "data": {
+      "srcip": "185.220.101.42",
+      "srcport": "54321",
+      "srcuser": "admin"
+    },
+    "full_log": "Dec 22 20:15:00 ubuntu-lab-01 sshd[4120]: Failed password for admin from 185.220.101.42 port 54321 ssh2 password=LabPass123!"
+  },
+  {
+    "id": "1734890002.1002",
+    "timestamp": "2026-12-22T20:16:00.000+0000",
+    "rule": {
+      "id": "5501",
+      "level": 3,
+      "description": "PAM: Login session opened.",
+      "groups": ["pam", "syslog", "authentication_success"]
+    },
+    "agent": {
+      "id": "001",
+      "name": "ubuntu-lab-01",
+      "ip": "192.168.56.10"
+    },
+    "data": {
+      "dstuser": "labuser"
+    },
+    "full_log": "Dec 22 20:16:00 ubuntu-lab-01 sudo: pam_unix(sudo:session): session opened for user labuser"
+  },
+  {
+    "id": "1734890003.1003",
+    "timestamp": "2026-12-22T20:17:00.000+0000",
+    "rule": {
+      "id": "100001",
+      "level": 8,
+      "description": "Custom test rule with minimal fields."
+    },
+    "agent": {
+      "id": "002",
+      "name": "win-lab-02"
+    }
+  }
+]
